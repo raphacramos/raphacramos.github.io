@@ -6,15 +6,16 @@
   <meta name="site-kind" content="software">
   <meta name="page-type" content="software">
   <meta name="theme-color" content="#0a0d14">
+  <meta name="color-scheme" content="dark light">
   <title>Raphael Ramos — Software, Dados e Agentes de IA</title>
-  <meta name="description" content="Portfólio de Raphael Ramos, graduado em Ciência da Computação pela UFCG. Projetos em Python, PostgreSQL, automação e agentes de IA explicados de forma clara.">
+  <meta name="description" content="Portfólio de Raphael Ramos, graduado em Ciência da Computação pela UFCG. Sistemas em Python, pipelines de dados em PostgreSQL e agentes de IA.">
   <meta property="og:title" content="Raphael Ramos — Software, Dados e Agentes de IA">
-  <meta property="og:description" content="Sistemas em Python e PostgreSQL, radiotelescópio BINGO e agentes de IA explicados na prática.">
+  <meta property="og:description" content="Telemetria em tempo real no projeto BINGO, pipelines em PostgreSQL e agentes de IA com validação determinística.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Raphael Ramos — Software, Dados e Agentes de IA">
-  <meta name="twitter:description" content="Sistemas em Python e PostgreSQL, radiotelescópio BINGO e agentes de IA explicados na prática.">
+  <meta name="twitter:description" content="Telemetria em tempo real no projeto BINGO, pipelines em PostgreSQL e agentes de IA com validação determinística.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +27,7 @@
   <link rel="stylesheet" href="assets/layout/layout.css">
   <link rel="stylesheet" href="assets/icons/icon.css">
   <link rel="stylesheet" href="assets/ui/base.css">
-  <link rel="stylesheet" href="page.css?v=10">
+  <link rel="stylesheet" href="page.css?v=12">
   <style>
   :root {
     --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
@@ -69,7 +70,7 @@
       <nav class="nav__links" aria-label="Navegação principal">
         <span class="nav__item"><a class="nav__link" href="#jornada" data-i18n="nav.journey">Trajetória</a></span>
         <span class="nav__item"><a class="nav__link" href="#projetos" data-i18n="nav.projects">Projetos</a></span>
-        <span class="nav__item"><a class="nav__link" href="#sistemas" data-i18n="nav.extras">IA e Copa</a></span>
+        <span class="nav__item"><a class="nav__link" href="#sistemas" data-i18n="nav.extras">IA e Modelos</a></span>
         <span class="nav__item"><a class="nav__link" href="#pessoal" data-i18n="nav.personal">Perfil</a></span>
       </nav>
       <div class="nav__actions">
@@ -87,7 +88,7 @@
     <div class="nav__drawer" hidden>
       <a class="nav__link" href="#jornada" data-i18n="nav.journey">Trajetória</a>
       <a class="nav__link" href="#projetos" data-i18n="nav.projects">Projetos</a>
-      <a class="nav__link" href="#sistemas" data-i18n="nav.extras">IA e Copa</a>
+      <a class="nav__link" href="#sistemas" data-i18n="nav.extras">IA e Modelos</a>
       <a class="nav__link" href="#pessoal" data-i18n="nav.personal">Perfil</a>
       <div class="drawer-utils">
         <button type="button" class="nav__util-btn" id="themeToggleMobile" aria-label="Alternar tema">Tema</button>
@@ -106,88 +107,41 @@
         <div class="grid hero-text hero__grid">
           <div class="hero__text span-5">
             <div class="hero__kicker">
-              <span data-i18n="hero.cat">Software, dados e agentes de IA</span>
+              <span data-i18n="hero.cat">Ciência da Computação · UFCG</span>
             </div>
             <h1 data-i18n="hero.title">Software, dados e agentes de IA.</h1>
-            <p class="hero__lead" data-i18n="hero.lead">Raphael Ramos, formado em Ciência da Computação (UFCG, Out 2026). Transformo tarefas manuais e dados soltos em programas simples e robôs de IA, com a disciplina diária da natação competitiva.</p>
+            <p class="hero__lead" data-i18n="hero.lead">Sou Raphael Ramos, formado em Ciência da Computação pela UFCG (Out 2026). Construo pipelines de dados em Python e PostgreSQL, sistemas de telemetria em tempo real e agentes de IA com validação de saída.</p>
             <div class="btn-row">
               <a class="btn btn--primary js-cv-link" href="assets/Curriculo_Raphael_Ramos_PT.pdf" download data-i18n="hero.cta">Baixar currículo</a>
-              <a class="btn btn--secondary" href="#projetos" data-i18n="hero.alt">Ver exemplos na prática</a>
+              <a class="btn btn--secondary" href="#projetos" data-i18n="hero.alt">Ver projetos interativos</a>
             </div>
           </div>
 
-          <div class="hero__media hero__media--split pool-stage span-6 start-7" id="heroPoolFrame">
+          <div class="hero__media hero__media--split pool-stage span-6 start-7" id="heroFlowFrame">
             <div class="frame__fx" data-fx="gradient-mesh" data-fx-seed="17"></div>
-            <svg class="pool-svg" id="heroPoolSvg" viewBox="0 0 380 200" role="img" aria-label="Piscina semiolímpica interativa representando minha prática de natação competitiva">
-              <defs>
-                <linearGradient id="poolWaterGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" class="pool-stop-1" />
-                  <stop offset="52%" class="pool-stop-2" />
-                  <stop offset="100%" class="pool-stop-3" />
-                </linearGradient>
-                <pattern id="causticsPat" width="60" height="60" patternUnits="userSpaceOnUse">
-                  <path d="M12 8 Q26 20 18 36 T32 54 M44 4 Q32 22 48 38 T40 58" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" stroke-linecap="round"/>
-                </pattern>
-                <pattern id="laneRope" width="12" height="8" patternUnits="userSpaceOnUse">
-                  <circle cx="3" cy="4" r="2.2" fill="#5ab9fc"/>
-                  <circle cx="9" cy="4" r="2.2" fill="#e9edf3"/>
-                </pattern>
-                <clipPath id="poolClip">
-                  <rect x="44" y="26" width="292" height="148" rx="8"/>
-                </clipPath>
-              </defs>
-
-              <rect class="pool-deck" x="14" y="10" width="352" height="180" rx="14"/>
-              <rect x="44" y="26" width="292" height="148" rx="8" fill="url(#poolWaterGrad)"/>
-
-              <g clip-path="url(#poolClip)">
-                <rect class="caustic-layer-a" x="-110" y="-60" width="600" height="320" fill="url(#causticsPat)"/>
-                <rect class="caustic-layer-b" x="-110" y="-60" width="600" height="320" fill="url(#causticsPat)" opacity="0.65"/>
-
-                <path d="M58 62 H322 M64 56 V68 M316 56 V68" stroke="rgba(10,13,20,0.45)" stroke-width="4" stroke-linecap="round"/>
-                <path d="M58 99 H322 M64 93 V105 M316 93 V105" stroke="rgba(10,13,20,0.55)" stroke-width="4.5" stroke-linecap="round"/>
-                <path d="M58 136 H322 M64 130 V142 M316 130 V142" stroke="rgba(10,13,20,0.45)" stroke-width="4" stroke-linecap="round"/>
-
-                <rect x="44" y="76" width="292" height="8" fill="url(#laneRope)" opacity="0.9"/>
-                <rect x="44" y="114" width="292" height="8" fill="url(#laneRope)" opacity="0.9"/>
-
-                <g id="poolRipples"></g>
-
-                <g id="swimmerGroup" transform="translate(110, 99)">
-                  <g class="swimmer-flip">
-                    <g id="swimmerRig">
-                      <ellipse cx="0" cy="0" rx="22" ry="7" fill="rgba(255,255,255,0.16)"/>
-                      <g class="leg-left"><path d="M-12 -2.5 L-28 -5.5" stroke="#fde68a" stroke-width="3.2" stroke-linecap="round"/></g>
-                      <g class="leg-right"><path d="M-12 2.5 L-28 5.5" stroke="#fde68a" stroke-width="3.2" stroke-linecap="round"/></g>
-                      <g class="swimmer-torso">
-                        <ellipse cx="3" cy="0" rx="14" ry="5.2" fill="#e9edf3"/>
-                        <rect x="-10" y="-4" width="12" height="8" rx="3" fill="#0a0d14"/>
-                      </g>
-                      <g class="arm-left"><path d="M12 -5 Q22 -12 30 -3" fill="none" stroke="#fde68a" stroke-width="3.2" stroke-linecap="round"/></g>
-                      <g class="arm-right"><path d="M12 5 Q22 12 30 3" fill="none" stroke="#fde68a" stroke-width="3.2" stroke-linecap="round"/></g>
-                      <circle cx="19" cy="0" r="5" fill="#fde68a"/>
-                      <path d="M18 -5 A5 5 0 0 1 24 0 A5 5 0 0 1 18 5 Z" fill="#5ab9fc"/>
-                      <circle class="bubble b1" cx="-16" cy="-4" r="1.8" fill="rgba(255,255,255,0.85)"/>
-                      <circle class="bubble b2" cx="-22" cy="3" r="1.4" fill="rgba(255,255,255,0.75)"/>
-                      <circle class="bubble b3" cx="-26" cy="-1" r="2.1" fill="rgba(255,255,255,0.65)"/>
-                    </g>
-                  </g>
-                </g>
-              </g>
-
-              <rect x="28" y="54" width="14" height="16" rx="2" fill="#5ab9fc"/>
-              <rect x="28" y="91" width="14" height="16" rx="2" fill="#5ab9fc"/>
-              <rect x="28" y="128" width="14" height="16" rx="2" fill="#5ab9fc"/>
-              <text x="190" y="19" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="9" font-family="var(--font-mono)">PISCINA 25M · TREINO DIÁRIO</text>
+            <svg class="pool-svg flow-svg" id="heroFlowSvg" viewBox="0 0 300 210" role="img" aria-label="Fluxo do pipeline ETL do TCC: 33 PDFs, extração, validação e carga de 105.582 registros no PostgreSQL">
+              <text class="flow-caption" x="150" y="18" text-anchor="middle">PIPELINE ETL · DADOS REAIS DO TCC</text>
+              <path class="schema-wire flow-wire" d="M136 62 H164 M222 90 V120 M164 148 H136"/>
+              <rect class="schema-box" x="16" y="34" width="120" height="56" rx="6"/>
+              <text class="schema-label" x="76" y="59" text-anchor="middle">33 PDFs</text>
+              <text class="schema-sub" x="76" y="78" text-anchor="middle">Omega Timing</text>
+              <rect class="schema-box" x="164" y="34" width="120" height="56" rx="6"/>
+              <text class="schema-label" x="224" y="59" text-anchor="middle">Extração</text>
+              <text class="schema-sub" x="224" y="78" text-anchor="middle">pdfplumber</text>
+              <rect class="schema-box" x="164" y="120" width="120" height="56" rx="6"/>
+              <text class="schema-label" x="224" y="145" text-anchor="middle">Validação</text>
+              <text class="schema-sub" x="224" y="164" text-anchor="middle">pytest</text>
+              <rect class="schema-box schema-box--accent" x="16" y="120" width="120" height="56" rx="6"/>
+              <text class="schema-label" x="76" y="145" text-anchor="middle">PostgreSQL</text>
+              <text class="schema-sub" x="76" y="164" text-anchor="middle">105.582 linhas</text>
+              <text class="flow-caption" x="150" y="200" text-anchor="middle">Python · pandas · SQLAlchemy</text>
             </svg>
-
             <div class="ly-float pool-float">
               <div class="ly-float__row">
-                <span class="ly-live" id="poolStatusText">Minha raia (25m) · Volta 1</span>
+                <span class="ly-live" data-i18n="hero.flow_status">Pipeline do TCC · 105.582 registros no PostgreSQL</span>
               </div>
               <div class="pool-float__actions">
-                <button type="button" class="btn btn--sm btn--secondary" id="btnFlipTurn" data-i18n="hero.pool_turn">Inverter direção</button>
-                <button type="button" class="btn btn--sm btn--secondary" id="btnPoolPause" aria-pressed="false" data-i18n="hero.pool_pause">Pausar nado</button>
+                <a class="btn btn--sm btn--secondary" href="https://github.com/Raphacramos/TCC" target="_blank" rel="noopener" data-i18n="link.repo">Ver código no GitHub</a>
               </div>
             </div>
           </div>
@@ -198,13 +152,13 @@
     <!-- Dealt Moment 1: letters-assemble -->
     <section class="section statement" data-moment="letters-assemble" data-moment-opts='{"spread": 0.45}'>
       <div class="wrap">
-        <h2 class="mo-la__type" data-i18n="stmt.title">IA, dados e software claro</h2>
-        <p class="mo-la__sub" data-i18n="stmt.sub">Em palavras simples: crio programas e assistentes com inteligência artificial para tirar tarefas repetitivas da mão das pessoas e organizar informações bagunçadas para quem não é de TI.</p>
+        <h2 class="mo-la__type" data-i18n="stmt.title">Do problema ao código</h2>
+        <p class="mo-la__sub" data-i18n="stmt.sub">Construo sistemas, pipelines de dados e agentes de IA que eliminam trabalho manual e transformam informação dispersa em operação confiável.</p>
         <dl class="hero__facts mo-la__facts">
-          <div><dt data-i18n="fact.f1_lbl">Antena espacial (BINGO)</dt><dd data-i18n="fact.f1_val">113 checagens automáticas</dd></div>
-          <div><dt data-i18n="fact.f2_lbl">Arquivo organizado</dt><dd data-i18n="fact.f2_val">105.582 linhas sem erro</dd></div>
-          <div><dt data-i18n="fact.f3_lbl">Leitura automática</dt><dd data-i18n="fact.f3_val">33 PDFs viraram tabela</dd></div>
-          <div><dt data-i18n="fact.f4_lbl">Ajuda a colegas (UFCG)</dt><dd data-i18n="fact.f4_val">75+ alunos orientados</dd></div>
+          <div><dt data-i18n="fact.f1_lbl">Radiotelescópio BINGO</dt><dd data-i18n="fact.f1_val">113 testes automatizados</dd></div>
+          <div><dt data-i18n="fact.f2_lbl">Base PostgreSQL</dt><dd data-i18n="fact.f2_val">105.582 registros</dd></div>
+          <div><dt data-i18n="fact.f3_lbl">Pipeline de dados</dt><dd data-i18n="fact.f3_val">33 relatórios em PDF</dd></div>
+          <div><dt data-i18n="fact.f4_lbl">Monitoria UFCG</dt><dd data-i18n="fact.f4_val">75+ alunos orientados</dd></div>
         </dl>
       </div>
     </section>
@@ -213,24 +167,24 @@
     <section class="section" id="jornada">
       <div class="wrap">
         <div class="section-head">
-          <h2 data-i18n="journey.title">Minha história no software, da USP até a IA</h2>
-          <p class="section-sub" data-i18n="journey.sub">Uma historinha em 4 capítulos com dicas para quem não é de TI entender o que eu fiz em cada fase.</p>
+          <h2 data-i18n="journey.title">Da Engenharia na USP aos agentes de IA</h2>
+          <p class="section-sub" data-i18n="journey.sub">Quatro etapas que explicam como a engenharia, quatro anos em operação comercial e a graduação na UFCG moldaram meu código.</p>
         </div>
 
         <div class="grid">
           <div class="span-5 story-detail">
-            <h3 id="storyDetailTitle">1. Comecei na Mecatrônica na USP e descobri o gosto por programar</h3>
-            <p class="story-detail-body" id="storyDetailBody">Entrei na Engenharia Mecatrônica na USP, curso que mistura mecânica e eletrônica para criar máquinas. Nos trabalhos de aula, vi que minha parte favorita não eram peças físicas, e sim escrever os comandos no computador.</p>
+            <h3 id="storyDetailTitle">1. Mecatrônica na USP e a escolha pelo software</h3>
+            <p class="story-detail-body" id="storyDetailBody">Iniciei a graduação em Engenharia Mecatrônica na USP, integrando mecânica, eletrônica e controle. Nos projetos práticos, percebi que meu maior interesse estava na lógica de software por trás dos sistemas.</p>
             <div class="story-detail-meta">
-              <span class="story-tag" id="storyDetailTag">Capítulo 01 · O começo no código</span>
+              <span class="story-tag" id="storyDetailTag">Capítulo 01 · Base em Engenharia</span>
               <span class="story-period" id="storyDetailPeriod">Jan 2018 – Jun 2019 · Poli-USP</span>
             </div>
-            <p class="story-takeaway" id="storyDetailTakeaway">Dica (o que é programar): é como escrever uma receita passo a passo para o computador trabalhar sozinho sem cansar.</p>
+            <p class="story-takeaway" id="storyDetailTakeaway">Ponto de virada: troquei o hardware pela Ciência da Computação para construir produtos inteiramente em código.</p>
             <div class="tabs story-tabs" role="tablist" aria-label="Capítulos da trajetória">
-              <button type="button" class="tab story-tab" role="tab" data-step="0" aria-selected="true">01 USP</button>
-              <button type="button" class="tab story-tab" role="tab" data-step="1" aria-selected="false">02 Scrub Up</button>
-              <button type="button" class="tab story-tab" role="tab" data-step="2" aria-selected="false">03 UFCG</button>
-              <button type="button" class="tab story-tab" role="tab" data-step="3" aria-selected="false">04 IA e Dados</button>
+              <button type="button" class="tab story-tab" role="tab" data-step="0" aria-selected="true" tabindex="0">01 USP</button>
+              <button type="button" class="tab story-tab" role="tab" data-step="1" aria-selected="false" tabindex="-1">02 Scrub Up</button>
+              <button type="button" class="tab story-tab" role="tab" data-step="2" aria-selected="false" tabindex="-1">03 UFCG</button>
+              <button type="button" class="tab story-tab" role="tab" data-step="3" aria-selected="false" tabindex="-1">04 IA e Dados</button>
             </div>
             <div class="btn-group">
               <button type="button" class="btn btn--sm btn--secondary" id="btnPrevStory" data-i18n="journey.prev">Capítulo anterior</button>
@@ -239,11 +193,11 @@
           </div>
 
           <div class="frame story-frame span-6 start-7">
-            <svg class="story-path-svg" viewBox="0 0 560 360" role="img" aria-label="Mapa interativo USP, Scrub Up, UFCG e IA">
+            <svg class="story-path-svg" id="storyPathSvg" viewBox="0 0 560 360" role="img" aria-label="Mapa interativo da trajetória: USP, Scrub Up, UFCG e IA">
               <path d="M70 280 C160 280, 170 200, 230 200 C290 200, 290 125, 355 125 C415 125, 425 70, 490 70" fill="none" stroke="var(--line-strong)" stroke-width="3.5" stroke-linecap="round"/>
               <path id="storyActivePath" d="M70 280 C160 280, 170 200, 230 200 C290 200, 290 125, 355 125 C415 125, 425 70, 490 70" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
 
-              <g class="story-node is-active" data-step="0">
+              <g class="story-node is-active" data-step="0" role="button" tabindex="0" aria-label="Capítulo 01: USP Mecatrônica, 2018 a 2019">
                 <circle class="node-halo" cx="70" cy="280" r="24"/>
                 <circle class="node-core" cx="70" cy="280" r="16"/>
                 <text class="node-num" x="70" y="285" text-anchor="middle">01</text>
@@ -251,15 +205,15 @@
                 <text class="node-years" x="70" y="342" text-anchor="middle">2018 – 2019</text>
               </g>
 
-              <g class="story-node" data-step="1">
+              <g class="story-node" data-step="1" role="button" tabindex="0" aria-label="Capítulo 02: Scrub Up Operações, 2020 a 2024">
                 <circle class="node-halo" cx="230" cy="200" r="24"/>
                 <circle class="node-core" cx="230" cy="200" r="16"/>
                 <text class="node-num" x="230" y="205" text-anchor="middle">02</text>
-                <text class="node-label" x="230" y="244" text-anchor="middle">Scrub Up Vendas</text>
+                <text class="node-label" x="230" y="244" text-anchor="middle">Scrub Up</text>
                 <text class="node-years" x="230" y="262" text-anchor="middle">2020 – 2024</text>
               </g>
 
-              <g class="story-node" data-step="2">
+              <g class="story-node" data-step="2" role="button" tabindex="0" aria-label="Capítulo 03: UFCG Ciência da Computação, 2021 a 2026">
                 <circle class="node-halo" cx="355" cy="125" r="24"/>
                 <circle class="node-core" cx="355" cy="125" r="16"/>
                 <text class="node-num" x="355" y="130" text-anchor="middle">03</text>
@@ -267,7 +221,7 @@
                 <text class="node-years" x="355" y="187" text-anchor="middle">2021 – 2026</text>
               </g>
 
-              <g class="story-node" data-step="3">
+              <g class="story-node" data-step="3" role="button" tabindex="0" aria-label="Capítulo 04: Dados e Agentes de IA, 2025 a 2026">
                 <circle class="node-halo" cx="490" cy="70" r="24"/>
                 <circle class="node-core" cx="490" cy="70" r="16"/>
                 <text class="node-num" x="490" y="75" text-anchor="middle">04</text>
@@ -284,20 +238,24 @@
     <section class="section bg-dusk" id="projetos">
       <div class="wrap">
         <div class="section-head">
-          <h2 data-i18n="proj.title">Projetos de software: BINGO e Banco de Dados</h2>
-          <p class="section-sub" data-i18n="proj.sub">Cada cartão traz uma analogia simples para leigos. Clique nos botões para testar como funciona.</p>
+          <h2 data-i18n="proj.title">Engenharia de software e dados na prática</h2>
+          <p class="section-sub" data-i18n="proj.sub">Interaja com os diagramas abaixo para ver como cada sistema lida com carga em tempo real e validação de dados.</p>
         </div>
 
         <div class="grid">
           <article class="card card--open span-6">
-            <h3 data-i18n="proj.c1_title">Software para uma Antena Espacial (BINGO)</h3>
-            <p data-i18n="proj.c1_desc">Um radiotelescópio manda tantos sinais por segundo que travava a tela de controle. Dica: separei as contas pesadas para os bastidores (como a cozinha preparando pedidos enquanto o garçom atende), com 113 checagens automáticas.</p>
+            <h3 data-i18n="proj.c1_title">Telemetria em Tempo Real · BINGO</h3>
+            <p data-i18n="proj.c1_desc">O console do radiotelescópio recebia sinais contínuos que travavam a interface durante os cálculos. Desacoplei o processamento numérico para workers isolados por sessão em segundo plano, mantendo a operação responsiva e coberta por 113 testes automatizados.</p>
+            <ul class="tech-tags" aria-label="Tecnologias do projeto BINGO">
+              <li>Python</li><li>Clean Architecture</li><li>Workers Assíncronos</li><li>pytest</li>
+            </ul>
+            <p class="card-source" data-i18n="proj.c1_note">Código privado · colaboração internacional de radioastronomia</p>
             <div class="card-controls">
-              <button type="button" class="btn btn--sm btn--secondary" id="btnBingoToggle" data-mode="async">Simular tela sem fila</button>
-              <span class="card-readout" id="bingoReadout">Modo atual: 2º plano ativo (tela fluida)</span>
+              <button type="button" class="btn btn--sm btn--secondary" id="btnBingoToggle" data-mode="async">Simular bloqueio na UI</button>
+              <span class="card-readout" id="bingoReadout">Modo atual: worker ativo (interface fluida)</span>
             </div>
             <div class="panel">
-              <svg class="schema-svg" id="bingoSvg" viewBox="0 0 460 170" role="img" aria-label="Simulador interativo do fluxo BINGO">
+              <svg class="schema-svg" id="bingoSvg" viewBox="0 0 460 170" role="img" aria-label="Diagrama interativo do fluxo BINGO">
                 <path id="bingoWire1" class="schema-wire" d="M130 85 H168"/>
                 <path id="bingoWire2" class="schema-wire" d="M302 85 H336"/>
                 <rect class="schema-box" x="14" y="49" width="116" height="72" rx="6"/>
@@ -305,40 +263,44 @@
                 <text class="schema-sub" x="72" y="100" text-anchor="middle">Sinais ao vivo</text>
 
                 <rect id="bingoMidBox" class="schema-box schema-box--accent" x="168" y="43" width="134" height="84" rx="6"/>
-                <text class="schema-label" id="bingoMidTitle" x="235" y="77" text-anchor="middle">2º Plano</text>
-                <text class="schema-sub" id="bingoMidSub" x="235" y="99" text-anchor="middle">Fila isolada</text>
+                <text class="schema-label" id="bingoMidTitle" x="235" y="77" text-anchor="middle">Worker</text>
+                <text class="schema-sub" id="bingoMidSub" x="235" y="99" text-anchor="middle">Sessão isolada</text>
 
                 <rect id="bingoEndBox" class="schema-box" x="336" y="49" width="110" height="72" rx="6"/>
-                <text class="schema-label" id="bingoEndTitle" x="391" y="79" text-anchor="middle">Painel</text>
+                <text class="schema-label" id="bingoEndTitle" x="391" y="79" text-anchor="middle">Console</text>
                 <text class="schema-sub" id="bingoEndSub" x="391" y="100" text-anchor="middle">113 testes OK</text>
               </svg>
             </div>
           </article>
 
           <article class="card card--open span-6">
-            <h3 data-i18n="proj.c2_title">Leitor de PDFs e Estante Digital (Banco de Dados)</h3>
-            <p data-i18n="proj.c2_desc">Para achar dados no meio de 33 apostilas em PDF soltas, fiz um robô que lê tudo sozinho, apaga repetições e organiza 105.582 fichas no PostgreSQL (dica: banco de dados é como uma estante onde tudo se acha em segundos).</p>
+            <h3 data-i18n="proj.c2_title">Pipeline ETL e Base Analítica · PostgreSQL</h3>
+            <p data-i18n="proj.c2_desc">Para transformar 33 relatórios extensos em PDF em uma base consultável, construí um pipeline em Python com máquina de estados, remoção de duplicatas por chave composta e suíte de qualidade — consolidando 105.582 registros no PostgreSQL.</p>
+            <ul class="tech-tags" aria-label="Tecnologias do pipeline de dados">
+              <li>Python</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Pandas</li><li>pytest</li>
+            </ul>
+            <p class="card-source"><a class="link" href="https://github.com/Raphacramos/TCC" target="_blank" rel="noopener" data-i18n="link.repo">Ver código no GitHub</a></p>
             <div class="card-controls">
               <button type="button" class="btn btn--sm btn--secondary" id="btnEtlStep">Simular próxima etapa</button>
-              <span class="card-readout" id="etlReadout">Etapa 1/3: Lendo 33 PDFs brutos</span>
+              <span class="card-readout" id="etlReadout">Etapa 1/3: Leitura de 33 PDFs</span>
             </div>
             <div class="panel">
-              <svg class="schema-svg" id="etlSvg" viewBox="0 0 460 170" role="img" aria-label="Simulador interativo do leitor de PDFs e banco">
+              <svg class="schema-svg" id="etlSvg" viewBox="0 0 460 170" role="img" aria-label="Diagrama interativo do pipeline ETL">
                 <path class="schema-wire" d="M128 85 H166 M300 85 H334"/>
                 <g class="schema-node" id="etlStep0">
                   <rect class="schema-box schema-box--accent" x="14" y="49" width="114" height="72" rx="6"/>
                   <text class="schema-label" x="71" y="79" text-anchor="middle">33 PDFs</text>
-                  <text class="schema-sub" x="71" y="100" text-anchor="middle">Textos soltos</text>
+                  <text class="schema-sub" x="71" y="100" text-anchor="middle">Dados brutos</text>
                 </g>
                 <g class="schema-node is-dim" id="etlStep1">
                   <rect class="schema-box" x="166" y="43" width="134" height="84" rx="6"/>
-                  <text class="schema-label" x="233" y="77" text-anchor="middle">Limpeza</text>
-                  <text class="schema-sub" x="233" y="99" text-anchor="middle">Tira repetidos</text>
+                  <text class="schema-label" x="233" y="77" text-anchor="middle">Validação</text>
+                  <text class="schema-sub" x="233" y="99" text-anchor="middle">Chave composta</text>
                 </g>
                 <g class="schema-node is-dim" id="etlStep2">
                   <rect class="schema-box" x="334" y="49" width="112" height="72" rx="6"/>
-                  <text class="schema-label" x="390" y="79" text-anchor="middle">Banco</text>
-                  <text class="schema-sub" x="390" y="100" text-anchor="middle">105.582 fichas</text>
+                  <text class="schema-label" x="390" y="79" text-anchor="middle">PostgreSQL</text>
+                  <text class="schema-sub" x="390" y="100" text-anchor="middle">105.582 linhas</text>
                 </g>
               </svg>
             </div>
@@ -351,14 +313,18 @@
     <section class="section ground-inverse" id="sistemas" data-moment="iris-opens" data-moment-opts='{"from": "surface"}'>
       <div class="wrap">
         <div class="section-head">
-          <h2 data-i18n="ext.title">Agentes de IA no Dia a Dia e Simulador Copa 2026</h2>
-          <p class="section-sub" data-i18n="ext.sub">Dica para leigos: agentes de IA são assistentes que checam regras reais antes de agir, e modelos calculam chances de jogos. Teste abaixo.</p>
+          <h2 data-i18n="ext.title">Agentes de IA e modelagem probabilística</h2>
+          <p class="section-sub" data-i18n="ext.sub">Sistemas que combinam validação determinística, integração com APIs e inferência estatística.</p>
         </div>
 
         <div class="grid">
           <article class="card card--open span-6">
-            <h3 data-i18n="ext.c1_title">Simulador de Jogos · Copa 2026</h3>
-            <p data-i18n="ext.c1_desc">Escolha duas seleções e a distância de viagem até o estádio. Dica: o programa cruza o histórico de gols com o desgaste da viagem para estimar na hora quem tem mais chance.</p>
+            <h3 data-i18n="ext.c1_title">Preditor Estatístico · Copa 2026</h3>
+            <p data-i18n="ext.c1_desc">Escolha duas seleções e a distância de deslocamento até a sede. O modelo cruza histórico ofensivo e defensivo com o desgaste de viagem para estimar as probabilidades da partida em tempo real.</p>
+            <ul class="tech-tags" aria-label="Tecnologias do preditor">
+              <li>Python</li><li>Dixon-Coles</li><li>Regressão L2</li><li>Haversine</li>
+            </ul>
+            <p class="card-source"><a class="link" href="https://github.com/Raphacramos/Preditor-de-Placares-da-Copa-2026" target="_blank" rel="noopener" data-i18n="link.repo">Ver código no GitHub</a></p>
             <div class="copa-mini">
               <div class="copa-mini__selects">
                 <label class="field-lbl">Seleção A
@@ -379,7 +345,7 @@
                 </label>
               </div>
               <label class="slider-lbl">
-                <span class="slider-row"><span>Viagem da Seleção B</span><span id="travelDistVal">1500 km</span></span>
+                <span class="slider-row"><span>Deslocamento da Seleção B</span><span id="travelDistVal">1500 km</span></span>
                 <input type="range" id="travelDist" min="0" max="9000" step="500" value="1500">
               </label>
             </div>
@@ -387,7 +353,7 @@
               <svg class="schema-svg" id="copaSvg" viewBox="0 0 460 150" role="img" aria-label="Probabilidades calculadas para a partida">
                 <rect class="schema-box schema-box--accent" x="16" y="16" width="428" height="118" rx="8"/>
                 <text class="schema-label" id="copaSvgTitle" x="230" y="48" text-anchor="middle">Brasil 43% · Empate 26% · Argentina 31%</text>
-                <text class="schema-sub" id="copaSvgSub" x="230" y="74" text-anchor="middle">Baseado em força histórica e 1500 km de viagem</text>
+                <text class="schema-sub" id="copaSvgSub" x="230" y="74" text-anchor="middle">Força histórica e 1500 km de deslocamento</text>
                 <rect x="40" y="94" width="380" height="14" rx="7" fill="var(--line)"/>
                 <rect id="copaBarA" x="40" y="94" width="163" height="14" rx="7" fill="var(--accent)"/>
                 <rect id="copaBarB" x="302" y="94" width="118" height="14" rx="7" fill="#f97316"/>
@@ -396,29 +362,33 @@
           </article>
 
           <article class="card card--open span-6">
-            <h3 data-i18n="ext.c2_title">Agentes de IA no Dia a Dia e Vagas</h3>
-            <p data-i18n="ext.c2_desc">Uso inteligência artificial diariamente no trabalho para programar e automatizar rotinas. Dica: diferente de um chat comum que só responde, meus agentes checam regras e entregam vagas filtradas num painel pronto.</p>
+            <h3 data-i18n="ext.c2_title">Agentes de IA e Automação de Fluxos</h3>
+            <p data-i18n="ext.c2_desc">Projeto agentes que validam esquemas de saída e seguem rotas de fallback quando um modelo falha — além de ferramentas como o Prospector, que coleta e filtra vagas via APIs REST para um painel local.</p>
+            <ul class="tech-tags" aria-label="Tecnologias de agentes de IA">
+              <li>LangGraph</li><li>Pydantic</li><li>APIs REST</li><li>SQLite</li>
+            </ul>
+            <p class="card-source"><a class="link" href="https://github.com/Raphacramos/Prospector-de-Vagas" target="_blank" rel="noopener" data-i18n="link.prospector">Prospector no GitHub</a></p>
             <div class="card-controls">
-              <button type="button" class="btn btn--sm btn--secondary" id="btnAiStep">Testar passo do agente</button>
-              <span class="card-readout" id="aiReadout">Passo 1/3: Recebe vaga ou pedido</span>
+              <button type="button" class="btn btn--sm btn--secondary" id="btnAiStep">Avançar etapa</button>
+              <span class="card-readout" id="aiReadout">Etapa 1/3: Coleta de entrada</span>
             </div>
             <div class="panel">
-              <svg class="schema-svg" id="aiSvg" viewBox="0 0 460 170" role="img" aria-label="Simulador de execução segura de agente de IA">
+              <svg class="schema-svg" id="aiSvg" viewBox="0 0 460 170" role="img" aria-label="Diagrama de execução validada de agente de IA">
                 <path class="schema-wire" d="M128 85 H166 M300 85 H334"/>
                 <g class="schema-node" id="aiStep0">
                   <rect class="schema-box schema-box--accent" x="14" y="49" width="114" height="72" rx="6"/>
-                  <text class="schema-label" x="71" y="79" text-anchor="middle">Sites/Pedido</text>
-                  <text class="schema-sub" x="71" y="100" text-anchor="middle">Vagas novas</text>
+                  <text class="schema-label" x="71" y="79" text-anchor="middle">Entrada</text>
+                  <text class="schema-sub" x="71" y="100" text-anchor="middle">APIs / Pedido</text>
                 </g>
                 <g class="schema-node is-dim" id="aiStep1">
                   <rect class="schema-box" x="166" y="43" width="134" height="84" rx="6"/>
-                  <text class="schema-label" x="233" y="77" text-anchor="middle">Agente IA</text>
-                  <text class="schema-sub" x="233" y="99" text-anchor="middle">Checa regras</text>
+                  <text class="schema-label" x="233" y="77" text-anchor="middle">LangGraph</text>
+                  <text class="schema-sub" x="233" y="99" text-anchor="middle">Regras + Fallback</text>
                 </g>
                 <g class="schema-node is-dim" id="aiStep2">
                   <rect class="schema-box" x="334" y="49" width="112" height="72" rx="6"/>
-                  <text class="schema-label" x="390" y="79" text-anchor="middle">Lista Pronta</text>
-                  <text class="schema-sub" x="390" y="100" text-anchor="middle">Só o útil</text>
+                  <text class="schema-label" x="390" y="79" text-anchor="middle">Saída</text>
+                  <text class="schema-sub" x="390" y="100" text-anchor="middle">Painel validado</text>
                 </g>
               </svg>
             </div>
@@ -432,21 +402,21 @@
       <div class="wrap">
         <div class="section-head">
           <h2 data-i18n="pers.title">Natação competitiva, monitoria e idiomas</h2>
-          <p class="section-sub" data-i18n="pers.sub">O que eu faço fora das telas e como isso facilita conversar com qualquer equipe.</p>
+          <p class="section-sub" data-i18n="pers.sub">Consistência diária fora das telas e comunicação direta com times técnicos e de produto.</p>
         </div>
 
         <div class="grid">
           <article class="card personal-card span-6 m-nolift">
             <h3 data-i18n="pers.swim_title">Natação Competitiva (25m)</h3>
-            <p data-i18n="pers.swim_desc">Pratico natação competitiva porque gosto muito do esporte e de treinar em piscina de 25 metros. Controlar ritmo e viradas todo dia me dá calma para resolver problemas difíceis.</p>
+            <p data-i18n="pers.swim_desc">Pratico natação competitiva pela paixão pelo esporte e pela precisão das séries em piscina de 25 metros. Controlar ritmo, respiração e viradas todo dia mantém a calma para depurar problemas difíceis.</p>
             <div class="personal-chart">
-              <svg class="schema-svg" viewBox="0 0 420 120" role="img" aria-label="Curva de ritmo nos treinos de natação de 25 metros">
+              <svg class="schema-svg" id="swimChartSvg" viewBox="0 0 420 120" role="img" aria-label="Curva de ritmo nos treinos de natação de 25 metros">
                 <path class="schema-wire" d="M16 86 Q95 26 190 68 T404 34"/>
                 <line x1="16" y1="102" x2="404" y2="102" stroke="var(--line-strong)" stroke-width="1"/>
-                <text class="schema-sub" x="16" y="24">MEUS TREINOS · PISCINA 25M</text>
+                <text class="schema-sub" x="16" y="24">TREINOS · PISCINA 25M</text>
               </svg>
             </div>
-            <div class="personal-quote" id="swimMoodDisplay">50m Livre · 25m piscina · Foco em saída limpa e ritmo constante.</div>
+            <div class="personal-quote" id="swimMoodDisplay">50m Livre · Piscina 25m · Foco em saída limpa e ritmo constante.</div>
             <div class="lab-toolbar">
               <button type="button" class="btn btn--sm btn--secondary" id="btnSwimMood" data-i18n="pers.swim_btn">Ver outra série</button>
             </div>
@@ -454,29 +424,29 @@
 
           <article class="card personal-card span-6 m-nolift">
             <h3 data-i18n="pers.lang_title">Monitoria UFCG (75+ alunos) e 4 Idiomas</h3>
-            <p data-i18n="pers.lang_desc">Na UFCG fui monitor (tutor que tira dúvidas fora da aula) ajudando 40+ alunos em lógica e 35+ em sistemas, sempre explicando sem "tecniquês". Falo Português, Inglês avançado, Francês e Espanhol.</p>
+            <p data-i18n="pers.lang_desc">Na UFCG fui monitor de Algoritmos (40+ alunos) e Administração de Sistemas (35+ alunos), conduzindo revisões de código e laboratórios práticos. Colaboro em Português, Inglês avançado, Francês e Espanhol.</p>
             <div class="personal-chart">
-              <svg class="schema-svg" viewBox="0 0 420 120" role="img" aria-label="Níveis de comunicação em Português, Inglês, Francês e Espanhol">
+              <svg class="schema-svg" id="langChartSvg" viewBox="0 0 420 120" role="img" aria-label="Níveis de comunicação em Português, Inglês, Francês e Espanhol">
                 <rect x="16" y="14" width="350" height="12" rx="4" fill="var(--accent)"/>
                 <rect x="16" y="42" width="295" height="12" rx="4" fill="var(--accent)" opacity="0.85"/>
                 <rect x="16" y="70" width="205" height="12" rx="4" fill="var(--line-strong)"/>
                 <rect x="16" y="98" width="205" height="12" rx="4" fill="var(--line-strong)"/>
               </svg>
             </div>
-            <div class="personal-quote" id="passportQuote">Português (Nativo): Comunicação clara para alinhar requisitos e ensinar colegas.</div>
+            <div class="personal-quote" id="passportQuote">Português (Nativo): Comunicação clara para alinhar requisitos e conduzir revisões técnicas.</div>
             <div class="stamp-group">
               <button type="button" class="btn btn--sm btn--secondary stamp-btn is-active" data-lang="pt" aria-pressed="true">PT · Nativo</button>
               <button type="button" class="btn btn--sm btn--secondary stamp-btn" data-lang="en" aria-pressed="false">EN · Avançado</button>
               <button type="button" class="btn btn--sm btn--secondary stamp-btn" data-lang="fr" aria-pressed="false">FR · Interm.</button>
               <button type="button" class="btn btn--sm btn--secondary stamp-btn" data-lang="es" aria-pressed="false">ES · Interm.</button>
             </div>
-            <div class="tech-icons-row" aria-label="Ferramentas principais">
-              <span class="ic-tile" title="Python: linguagem usada nos robôs e programas"><img src="assets/icons/python.svg" alt="Python" width="24" height="24" loading="lazy" decoding="async"></span>
-              <span class="ic-tile" title="PostgreSQL: banco de dados organizado"><img src="assets/icons/postgresql.svg" alt="PostgreSQL" width="24" height="24" loading="lazy" decoding="async"></span>
-              <span class="ic-tile" title="Docker: caixinhas padronizadas para rodar sistemas"><img src="assets/icons/docker.svg" alt="Docker" width="24" height="24" loading="lazy" decoding="async"></span>
-              <span class="ic-tile" title="pytest: checagens automáticas para evitar erros"><img src="assets/icons/pytest.svg" alt="pytest" width="24" height="24" loading="lazy" decoding="async"></span>
-              <span class="ic-tile" title="Linux: sistema operacional de servidores"><img src="assets/icons/linux.svg" alt="Linux" width="24" height="24" loading="lazy" decoding="async"></span>
-              <span class="ic-tile" title="GitHub: onde o histórico de código fica salvo"><img src="assets/icons/github.svg" alt="GitHub" width="24" height="24" loading="lazy" decoding="async"></span>
+            <div class="tech-icons-row" aria-label="Principais ferramentas">
+              <span class="ic-tile" title="Python"><img src="assets/icons/python.svg" alt="Python" width="24" height="24" loading="lazy" decoding="async"></span>
+              <span class="ic-tile" title="PostgreSQL"><img src="assets/icons/postgresql.svg" alt="PostgreSQL" width="24" height="24" loading="lazy" decoding="async"></span>
+              <span class="ic-tile" title="Docker"><img src="assets/icons/docker.svg" alt="Docker" width="24" height="24" loading="lazy" decoding="async"></span>
+              <span class="ic-tile" title="pytest"><img src="assets/icons/pytest.svg" alt="pytest" width="24" height="24" loading="lazy" decoding="async"></span>
+              <span class="ic-tile" title="Linux"><img src="assets/icons/linux.svg" alt="Linux" width="24" height="24" loading="lazy" decoding="async"></span>
+              <span class="ic-tile" title="GitHub"><img src="assets/icons/github.svg" alt="GitHub" width="24" height="24" loading="lazy" decoding="async"></span>
             </div>
           </article>
         </div>
@@ -488,13 +458,16 @@
     <div class="wrap">
       <div class="closing__cta close--type">
         <div class="section-head">
-          <h2 data-i18n="close.title">Contato para vagas de software, dados e IA</h2>
-          <p class="section-sub" data-i18n="close.sub">Formado em Ciência da Computação pela UFCG em outubro de 2026.</p>
+          <h2 data-i18n="close.title">Aberto a oportunidades em Software, Dados e IA</h2>
+          <p class="section-sub" data-i18n="close.sub">Ciência da Computação pela UFCG (Out 2026) · Campina Grande, PB.</p>
         </div>
         <a class="btn btn--xl btn--primary js-cv-link" href="assets/Curriculo_Raphael_Ramos_PT.pdf" download data-i18n="close.cta">Baixar currículo</a>
         <div class="closing__actions">
-          <button type="button" class="btn btn--secondary" id="copyEmailBtn" data-i18n="close.copy">Copiar e-mail</button>
-          <a class="link" href="https://github.com/Raphacramos" target="_blank" rel="noopener" data-i18n="close.github">GitHub</a>
+          <span class="copy-wrap">
+            <button type="button" class="btn btn--secondary" id="copyEmailBtn" data-i18n="close.copy">Copiar e-mail</button>
+            <span class="copy-status" id="copyEmailStatus" role="status" aria-live="polite"></span>
+          </span>
+          <a class="link" href="https://github.com/raphacramos" target="_blank" rel="noopener" data-i18n="close.github">GitHub</a>
           <a class="link" href="https://www.linkedin.com/in/raphaelcramos/" target="_blank" rel="noopener" data-i18n="close.linkedin">LinkedIn</a>
         </div>
       </div>
@@ -502,7 +475,8 @@
       <div class="closing__links">
         <div class="footer__legal">
           <span class="footer__mark"><span class="mark" data-mark="dots" aria-hidden="true"></span>Raphael Ramos</span>
-          <span>Campina Grande · Brasil · raphaelramosc@gmail.com</span>
+          <span id="contactEmailText">raphaelramosc@gmail.com</span>
+          <span class="footer__colophon" data-i18n="close.colophon">HTML, CSS, JavaScript e SVGs interativos · GitHub Pages</span>
         </div>
       </div>
     </div>
@@ -511,6 +485,6 @@
   <script type="module" src="assets/system.js"></script>
   <script type="module" src="assets/motion/motion.js"></script>
   <script type="module" src="assets/layout/layout.js"></script>
-  <script type="module" src="app.js?v=10"></script>
+  <script type="module" src="app.js?v=12"></script>
 </body>
 </html>
