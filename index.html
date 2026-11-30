@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="assets/layout/layout.css">
   <link rel="stylesheet" href="assets/icons/icon.css">
   <link rel="stylesheet" href="assets/ui/base.css">
-  <link rel="stylesheet" href="page.css?v=13">
+  <link rel="stylesheet" href="page.css?v=14">
   <style>
   :root {
     --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
@@ -71,6 +71,7 @@
         <span class="nav__item"><a class="nav__link" href="#jornada" data-i18n="nav.journey">Trajetória</a></span>
         <span class="nav__item"><a class="nav__link" href="#projetos" data-i18n="nav.projects">Projetos</a></span>
         <span class="nav__item"><a class="nav__link" href="#sistemas" data-i18n="nav.extras">IA e Modelos</a></span>
+        <span class="nav__item"><a class="nav__link" href="#experiencia" data-i18n="nav.exp">Experiência</a></span>
         <span class="nav__item"><a class="nav__link" href="#pessoal" data-i18n="nav.personal">Perfil</a></span>
       </nav>
       <div class="nav__actions">
@@ -89,6 +90,7 @@
       <a class="nav__link" href="#jornada" data-i18n="nav.journey">Trajetória</a>
       <a class="nav__link" href="#projetos" data-i18n="nav.projects">Projetos</a>
       <a class="nav__link" href="#sistemas" data-i18n="nav.extras">IA e Modelos</a>
+      <a class="nav__link" href="#experiencia" data-i18n="nav.exp">Experiência</a>
       <a class="nav__link" href="#pessoal" data-i18n="nav.personal">Perfil</a>
       <div class="drawer-utils">
         <button type="button" class="nav__util-btn" id="themeToggleMobile" aria-label="Alternar tema">Tema</button>
@@ -205,12 +207,12 @@
                 <text class="node-years" x="70" y="342" text-anchor="middle">2018 – 2019</text>
               </g>
 
-              <g class="story-node" data-step="1" role="button" tabindex="0" aria-label="Capítulo 02: Scrub Up Operações, 2020 a 2024">
+              <g class="story-node" data-step="1" role="button" tabindex="0" aria-label="Capítulo 02: Scrub Up, de 2020 até hoje">
                 <circle class="node-halo" cx="230" cy="200" r="24"/>
                 <circle class="node-core" cx="230" cy="200" r="16"/>
                 <text class="node-num" x="230" y="205" text-anchor="middle">02</text>
                 <text class="node-label" x="230" y="244" text-anchor="middle">Scrub Up</text>
-                <text class="node-years" x="230" y="262" text-anchor="middle">2020 – 2024</text>
+                <text class="node-years" x="230" y="262" text-anchor="middle">2020 – atual</text>
               </g>
 
               <g class="story-node" data-step="2" role="button" tabindex="0" aria-label="Capítulo 03: UFCG Ciência da Computação, 2021 a 2026">
@@ -397,6 +399,33 @@
       </div>
     </section>
 
+    <!-- Section: Professional experience -->
+    <section class="section section--exp" id="experiencia">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="exp.title">Experiência profissional</h2>
+          <p class="section-sub" data-i18n="exp.sub">Trabalho para negócios reais, além dos projetos acadêmicos.</p>
+        </div>
+        <div class="grid">
+          <article class="card card--open span-6">
+            <p class="card-meta" data-i18n="exp.c1_meta">2020 – atual · Campina Grande, PB</p>
+            <h3 data-i18n="exp.c1_title">Scrub Up · Loja online e operação</h3>
+            <p data-i18n="exp.c1_desc">Empresa de moda médica (scrubs para profissionais de saúde) que vende pela internet. Montei e mantenho a loja scrubup.com.br em Shopify, com Google Tag Manager, pixels da Meta e do TikTok e Hotjar, e atuo na operação: compras com fornecedores, estoque, pedidos e fluxo de caixa.</p>
+            <ul class="tech-tags" aria-label="Tecnologias da Scrub Up">
+              <li>Shopify</li><li>Google Tag Manager</li><li>Meta Pixel</li><li>TikTok Pixel</li><li>Hotjar</li>
+            </ul>
+            <p class="card-source"><a class="link" href="https://www.scrubup.com.br" target="_blank" rel="noopener" data-i18n="exp.c1_link">Visitar scrubup.com.br</a></p>
+          </article>
+          <article class="card card--open span-6">
+            <p class="card-meta" data-i18n="exp.c2_meta">Em andamento · Cliente</p>
+            <h3 data-i18n="exp.c2_title">Leite Farias · Site institucional</h3>
+            <p data-i18n="exp.c2_desc">Estou desenvolvendo o site institucional do escritório de advocacia Leite Farias, como projeto para cliente.</p>
+            <p class="card-source" data-i18n="exp.c2_note">Em desenvolvimento · link em breve</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Section 6: Personal & Teaching (bg-dots) -->
     <section class="section bg-dots" id="pessoal">
       <div class="wrap">
@@ -575,6 +604,6 @@
   <script type="module" src="assets/system.js"></script>
   <script type="module" src="assets/motion/motion.js"></script>
   <script type="module" src="assets/layout/layout.js"></script>
-  <script type="module" src="app.js?v=13"></script>
+  <script type="module" src="app.js?v=14"></script>
 </body>
 </html>

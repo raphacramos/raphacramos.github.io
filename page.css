@@ -866,3 +866,20 @@ main > section#piscina {
   justify-content: space-between;
   gap: var(--s-3);
 }
+
+/* Professional experience: as tall as its cards, not a full screen */
+main > section#experiencia {
+  height: auto;
+  min-height: 0;
+  --padt: 88px;
+  --padb: 72px;
+}
+main > section#experiencia > .wrap { height: auto; }
+.card-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}

@@ -12,6 +12,17 @@ const dict = {
     'nav.projects': 'Projetos',
     'nav.extras': 'IA e Modelos',
     'nav.personal': 'Perfil',
+    'nav.exp': 'Experiência',
+    'exp.title': 'Experiência profissional',
+    'exp.sub': 'Trabalho para negócios reais, além dos projetos acadêmicos.',
+    'exp.c1_meta': '2020 – atual · Campina Grande, PB',
+    'exp.c1_title': 'Scrub Up · Loja online e operação',
+    'exp.c1_desc': 'Empresa de moda médica (scrubs para profissionais de saúde) que vende pela internet. Montei e mantenho a loja scrubup.com.br em Shopify, com Google Tag Manager, pixels da Meta e do TikTok e Hotjar, e atuo na operação: compras com fornecedores, estoque, pedidos e fluxo de caixa.',
+    'exp.c1_link': 'Visitar scrubup.com.br',
+    'exp.c2_meta': 'Em andamento · Cliente',
+    'exp.c2_title': 'Leite Farias · Site institucional',
+    'exp.c2_desc': 'Estou desenvolvendo o site institucional do escritório de advocacia Leite Farias, como projeto para cliente.',
+    'exp.c2_note': 'Em desenvolvimento · link em breve',
     'nav.cta': 'Baixar currículo',
 
     'hero.cat': 'Ciência da Computação · UFCG',
@@ -84,6 +95,17 @@ const dict = {
     'nav.projects': 'Projects',
     'nav.extras': 'AI & Models',
     'nav.personal': 'Profile',
+    'nav.exp': 'Experience',
+    'exp.title': 'Professional experience',
+    'exp.sub': 'Work for real businesses, beyond academic projects.',
+    'exp.c1_meta': '2020 – present · Campina Grande, Brazil',
+    'exp.c1_title': 'Scrub Up · Online store and operations',
+    'exp.c1_desc': 'A medical apparel brand (scrubs for healthcare professionals) that sells online. I built and maintain the scrubup.com.br store on Shopify, with Google Tag Manager, Meta and TikTok pixels and Hotjar, and I work in operations: supplier purchasing, inventory, orders and cash flow.',
+    'exp.c1_link': 'Visit scrubup.com.br',
+    'exp.c2_meta': 'In progress · Client',
+    'exp.c2_title': 'Leite Farias · Firm website',
+    'exp.c2_desc': 'I am building the website for the Leite Farias law firm as a client project.',
+    'exp.c2_note': 'In development · link coming soon',
     'nav.cta': 'Download resume',
 
     'hero.cat': 'Computer Science · UFCG',
@@ -368,16 +390,16 @@ const storyChapters = [
   {
     pt: {
       tag: 'Capítulo 02 · Operação e Produto',
-      period: '2020 – 2024 · Scrub Up',
-      title: '2. Quatro anos na Scrub Up olhando o processo real',
-      body: 'Atuei na operação comercial, suprimentos e finanças: cotações com fornecedores, atendimento direto e controle de estoque e fluxo de caixa. Conviver com a pressão do dia a dia mostrou onde sistemas lentos travam uma equipe.',
+      period: '2020 – atual · Scrub Up',
+      title: '2. Scrub Up: operação e loja online',
+      body: 'Atuei na operação comercial, suprimentos e finanças: cotações com fornecedores, atendimento direto e controle de estoque e fluxo de caixa. Também montei e mantenho a loja online scrubup.com.br. Conviver com a pressão do dia a dia mostrou onde sistemas lentos travam uma equipe.',
       takeaway: 'Impacto no código: antes de pensar em arquitetura, olho para quem opera o sistema sob pressão.'
     },
     en: {
       tag: 'Chapter 02 · Operations & Users',
-      period: '2020 – 2024 · Scrub Up',
-      title: '2. Four years at Scrub Up close to daily operations',
-      body: 'I worked across commercial operations, procurement, and finance: vendor quotes, direct customer orders, inventory tracking, and cash-flow control. Working under daily deadlines revealed how clunky software slows teams down.',
+      period: '2020 – present · Scrub Up',
+      title: '2. Scrub Up: operations and the online store',
+      body: 'I worked across commercial operations, procurement, and finance: vendor quotes, direct customer orders, inventory tracking, and cash-flow control. I also built and maintain the scrubup.com.br online store. Working under daily deadlines revealed how clunky software slows teams down.',
       takeaway: 'Engineering lens: real operational friction taught me to cut complexity before writing code.'
     }
   },
