@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="assets/layout/layout.css">
   <link rel="stylesheet" href="assets/icons/icon.css">
   <link rel="stylesheet" href="assets/ui/base.css">
-  <link rel="stylesheet" href="page.css?v=12">
+  <link rel="stylesheet" href="page.css?v=13">
   <style>
   :root {
     --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
@@ -452,6 +452,96 @@
         </div>
       </div>
     </section>
+
+    <!-- Section 7: Interactive pool (light break before the footer) -->
+    <section class="section section--pool" id="piscina">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="pool.title">Uma volta na piscina</h2>
+          <p class="section-sub" data-i18n="pool.sub">Fora do código, treino natação competitiva. Clique na água para fazer ondas, vire na parede ou pause o nado.</p>
+        </div>
+        <div class="frame pool-stage" id="heroPoolFrame">
+            <svg class="pool-svg" id="heroPoolSvg" viewBox="0 0 380 200" role="img" aria-label="Piscina de 25 metros com 3 raias simétricas representando minha rotina na natação competitiva">
+              <defs>
+                <linearGradient id="poolWaterGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" class="pool-stop-1" />
+                  <stop offset="52%" class="pool-stop-2" />
+                  <stop offset="100%" class="pool-stop-3" />
+                </linearGradient>
+                <pattern id="causticsPat" width="60" height="60" patternUnits="userSpaceOnUse">
+                  <path d="M12 8 Q26 20 18 36 T32 54 M44 4 Q32 22 48 38 T40 58" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" stroke-linecap="round"/>
+                </pattern>
+                <pattern id="laneRope" width="12" height="8" patternUnits="userSpaceOnUse">
+                  <circle cx="3" cy="4" r="2.2" fill="#5ab9fc"/>
+                  <circle cx="9" cy="4" r="2.2" fill="#e9edf3"/>
+                </pattern>
+                <clipPath id="poolClip">
+                  <rect x="44" y="28" width="292" height="144" rx="8"/>
+                </clipPath>
+              </defs>
+
+              <rect class="pool-deck" x="14" y="10" width="352" height="180" rx="14"/>
+              <rect x="44" y="28" width="292" height="144" rx="8" fill="url(#poolWaterGrad)"/>
+
+              <g clip-path="url(#poolClip)">
+                <rect class="caustic-layer-a" x="-110" y="-60" width="600" height="320" fill="url(#causticsPat)"/>
+                <rect class="caustic-layer-b" x="-110" y="-60" width="600" height="320" fill="url(#causticsPat)" opacity="0.65"/>
+
+                <!-- 3 equal lanes (48px each): centers at y=52, y=100, y=148 -->
+                <path d="M58 52 H322 M64 46 V58 M316 46 V58" stroke="rgba(10,13,20,0.45)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M58 100 H322 M64 94 V106 M316 94 V106" stroke="rgba(10,13,20,0.55)" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M58 148 H322 M64 142 V154 M316 142 V154" stroke="rgba(10,13,20,0.45)" stroke-width="4" stroke-linecap="round"/>
+
+                <!-- Lane ropes aligned to 8px pattern grid (y=72 and y=120) so both render one crisp centered row -->
+                <rect x="44" y="72" width="292" height="8" fill="url(#laneRope)" opacity="0.92"/>
+                <rect x="44" y="120" width="292" height="8" fill="url(#laneRope)" opacity="0.92"/>
+
+                <g id="poolRipples"></g>
+
+                <g id="swimmerGroup" transform="translate(110, 100)">
+                  <g class="swimmer-flip">
+                    <g id="swimmerRig">
+                      <ellipse cx="0" cy="0" rx="22" ry="7" fill="rgba(255,255,255,0.16)"/>
+                      <g class="leg-left"><path d="M-12 -2.5 L-28 -5.5" stroke="#fde68a" stroke-width="3.2" stroke-linecap="round"/></g>
+                      <g class="leg-right"><path d="M-12 2.5 L-28 5.5" stroke="#fde68a" stroke-width="3.2" stroke-linecap="round"/></g>
+                      <g class="swimmer-torso">
+                        <ellipse cx="3" cy="0" rx="14" ry="5.2" fill="#e9edf3"/>
+                        <rect x="-10" y="-4" width="12" height="8" rx="3" fill="#0a0d14"/>
+                      </g>
+                      <g class="arm-left"><path d="M12 -5 Q22 -12 30 -3" fill="none" stroke="#fde68a" stroke-width="3.2" stroke-linecap="round"/></g>
+                      <g class="arm-right"><path d="M12 5 Q22 12 30 3" fill="none" stroke="#fde68a" stroke-width="3.2" stroke-linecap="round"/></g>
+                      <circle cx="19" cy="0" r="5" fill="#fde68a"/>
+                      <path d="M18 -5 A5 5 0 0 1 24 0 A5 5 0 0 1 18 5 Z" fill="#5ab9fc"/>
+                      <circle class="bubble b1" cx="-16" cy="-4" r="1.8" fill="rgba(255,255,255,0.85)"/>
+                      <circle class="bubble b2" cx="-22" cy="3" r="1.4" fill="rgba(255,255,255,0.75)"/>
+                      <circle class="bubble b3" cx="-26" cy="-1" r="2.1" fill="rgba(255,255,255,0.65)"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Symmetric starting blocks (left) & touch pads (right) centered on y=52, y=100, y=148 -->
+              <rect x="28" y="44" width="14" height="16" rx="2" fill="#5ab9fc"/>
+              <rect x="28" y="92" width="14" height="16" rx="2" fill="#5ab9fc"/>
+              <rect x="28" y="140" width="14" height="16" rx="2" fill="#5ab9fc"/>
+              <rect x="338" y="46" width="4" height="12" rx="1" fill="rgba(90,185,252,0.55)"/>
+              <rect x="338" y="94" width="4" height="12" rx="1" fill="rgba(90,185,252,0.75)"/>
+              <rect x="338" y="142" width="4" height="12" rx="1" fill="rgba(90,185,252,0.55)"/>
+              <text x="190" y="20" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="9" font-family="var(--font-mono)">PISCINA 25M · TREINO DIÁRIO</text>
+            </svg>
+
+            <div class="ly-float pool-float">
+              <div class="ly-float__row">
+                <span class="ly-live" id="poolStatusText">Raia central (25m) · Volta 1</span>
+              </div>
+              <div class="pool-float__actions">
+                <button type="button" class="btn btn--sm btn--secondary" id="btnFlipTurn" data-i18n="hero.pool_turn">Inverter direção</button>
+                <button type="button" class="btn btn--sm btn--secondary" id="btnPoolPause" data-i18n="hero.pool_pause">Pausar nado</button>
+              </div>
+            </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer closing" id="contato">
@@ -485,6 +575,6 @@
   <script type="module" src="assets/system.js"></script>
   <script type="module" src="assets/motion/motion.js"></script>
   <script type="module" src="assets/layout/layout.js"></script>
-  <script type="module" src="app.js?v=12"></script>
+  <script type="module" src="app.js?v=13"></script>
 </body>
 </html>

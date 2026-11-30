@@ -20,6 +20,12 @@ const dict = {
     'hero.cta': 'Baixar currículo',
     'hero.alt': 'Ver projetos interativos',
     'hero.flow_status': 'Pipeline do TCC · 105.582 registros no PostgreSQL',
+    'pool.title': 'Uma volta na piscina',
+    'pool.sub': 'Fora do código, treino natação competitiva. Clique na água para fazer ondas, vire na parede ou pause o nado.',
+    'hero.pool_status': 'Raia central (25m)',
+    'hero.pool_turn': 'Inverter direção',
+    'hero.pool_pause': 'Pausar nado',
+    'hero.pool_resume': 'Retomar nado',
     'link.repo': 'Ver código no GitHub',
     'link.prospector': 'Prospector no GitHub',
     'proj.c1_note': 'Código privado · colaboração internacional de radioastronomia',
@@ -86,6 +92,12 @@ const dict = {
     'hero.cta': 'Download resume',
     'hero.alt': 'Explore interactive work',
     'hero.flow_status': 'Thesis pipeline · 105,582 records in PostgreSQL',
+    'pool.title': 'A lap in the pool',
+    'pool.sub': 'Away from code, I train competitive swimming. Click the water to make ripples, flip at the wall, or pause the swim.',
+    'hero.pool_status': 'Center lane (25m)',
+    'hero.pool_turn': 'Flip turn',
+    'hero.pool_pause': 'Pause swim',
+    'hero.pool_resume': 'Resume swim',
     'link.repo': 'View code on GitHub',
     'link.prospector': 'Prospector on GitHub',
     'proj.c1_note': 'Private code · international radio astronomy collaboration',
@@ -212,6 +224,128 @@ const langToggleMobile = document.getElementById('langToggleMobile');
     applyLanguage(currentLang === 'pt' ? 'en' : 'pt');
   });
 });
+
+// ─── Interactive 25m Swimming Pool ───
+const poolMedia = document.getElementById('heroPoolFrame');
+const poolSvg = document.getElementById('heroPoolSvg');
+const swimmerGroup = document.getElementById('swimmerGroup');
+const swimmerRig = document.getElementById('swimmerRig');
+const rippleLayer = document.getElementById('poolRipples');
+const btnFlipTurn = document.getElementById('btnFlipTurn');
+const btnPoolPause = document.getElementById('btnPoolPause');
+const poolStatusEl = document.getElementById('poolStatusText');
+
+const POOL_LEFT_WALL = 74;
+const POOL_RIGHT_WALL = 306;
+let swimX = 110;
+let swimDir = 1;
+let swimPaused = false;
+let lapCount = 1;
+let lastFrameTime = null;
+const SWIM_SPEED_PX_SEC = 58;
+
+function setSwimmerOrientation(dir) {
+  if (!poolMedia) return;
+  poolMedia.classList.toggle('is-flipped', dir < 0);
+}
+
+function updateSwimmerPos() {
+  if (!swimmerGroup || !swimmerRig) return;
+  swimmerGroup.setAttribute('transform', `translate(${swimX.toFixed(2)}, 100)`);
+  const bob = Math.sin(swimX * 0.08) * 1.4;
+  swimmerRig.setAttribute('transform', `translate(0, ${bob.toFixed(2)})`);
+}
+
+function stepPoolAnimation(ts) {
+  if (lastFrameTime === null) lastFrameTime = ts;
+  const dt = Math.min(0.05, (ts - lastFrameTime) / 1000);
+  lastFrameTime = ts;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!swimPaused && !reduced) {
+    swimX += swimDir * SWIM_SPEED_PX_SEC * dt;
+    if (swimX >= POOL_RIGHT_WALL && swimDir === 1) {
+      swimX = POOL_RIGHT_WALL;
+      swimDir = -1;
+      lapCount += 1;
+      setSwimmerOrientation(swimDir);
+      spawnPoolRipple(POOL_RIGHT_WALL, 100, 2);
+      refreshPoolStatus();
+    } else if (swimX <= POOL_LEFT_WALL && swimDir === -1) {
+      swimX = POOL_LEFT_WALL;
+      swimDir = 1;
+      lapCount += 1;
+      setSwimmerOrientation(swimDir);
+      spawnPoolRipple(POOL_LEFT_WALL, 100, 2);
+      refreshPoolStatus();
+    }
+    updateSwimmerPos();
+  }
+  requestAnimationFrame(stepPoolAnimation);
+}
+
+function refreshPoolStatus() {
+  if (!poolStatusEl) return;
+  const prefix = dict[currentLang]['hero.pool_status'];
+  const lapLabel = currentLang === 'pt' ? `Volta ${lapCount}` : `Lap ${lapCount}`;
+  poolStatusEl.textContent = `${prefix} · ${lapLabel}`;
+}
+
+function spawnPoolRipple(x, y, count = 3) {
+  if (!rippleLayer) return;
+  for (let i = 0; i < count; i += 1) {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', '0');
+    circle.setAttribute('cy', '0');
+    circle.setAttribute('r', '5');
+    circle.setAttribute('class', 'pool-ripple-ring');
+    circle.style.animationDelay = `${i * 0.14}s`;
+    g.appendChild(circle);
+    rippleLayer.appendChild(g);
+    circle.addEventListener('animationend', () => g.remove(), { once: true });
+    setTimeout(() => g.remove(), 1600);
+  }
+}
+
+if (poolSvg) {
+  poolSvg.addEventListener('pointerdown', (e) => {
+    const ctm = poolSvg.getScreenCTM();
+    if (!ctm) return;
+    const pt = poolSvg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    const svgPt = pt.matrixTransform(ctm.inverse());
+    const clampedX = Math.max(46, Math.min(334, svgPt.x));
+    const clampedY = Math.max(30, Math.min(168, svgPt.y));
+    spawnPoolRipple(clampedX, clampedY, 3);
+  });
+}
+
+if (btnFlipTurn) {
+  btnFlipTurn.addEventListener('click', () => {
+    swimDir *= -1;
+    lapCount += 1;
+    setSwimmerOrientation(swimDir);
+    spawnPoolRipple(swimX, 100, 3);
+    refreshPoolStatus();
+  });
+}
+
+if (btnPoolPause) {
+  btnPoolPause.addEventListener('click', () => {
+    swimPaused = !swimPaused;
+    if (poolMedia) poolMedia.classList.toggle('is-paused', swimPaused);
+    btnPoolPause.textContent = swimPaused ? dict[currentLang]['hero.pool_resume'] : dict[currentLang]['hero.pool_pause'];
+  });
+}
+
+if (poolSvg) {
+  setSwimmerOrientation(swimDir);
+  updateSwimmerPos();
+  requestAnimationFrame(stepPoolAnimation);
+}
 
 // ─── Interactive Story Timeline (USP -> Scrub Up -> UFCG -> Dados e IA) ───
 const storyChapters = [
